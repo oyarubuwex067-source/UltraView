@@ -1,0 +1,8 @@
+OpenSeadragon 6.1.1 — BSD-3-Clause.
+Upstream tag: https://github.com/openseadragon/openseadragon/releases/tag/v6.1.1
+Published source commit: 201d47833e3f10e9fa55159cd4203630521926b8
+Distribution: https://registry.npmjs.org/openseadragon/-/openseadragon-6.1.1.tgz
+Tarball SRI: sha512-g4iKe2q8B642SaBT3+x4ZF3/8b1TxPPydyjmtrOLgDrlYWMKd9ZXM+1Cb/xa9DVySkvs/7l6HR1nHKfD5F3Tsw==
+Vendored JS SHA-256: 14d587cd3ee7c4861f1a41077ce642029364a21029956ba635bd8fb1202cf9ad
+The distribution JS and LICENSE.txt are vendored byte-for-byte. Native controls
+replace the library's image-based toolbar so no optional icon pack is needed.

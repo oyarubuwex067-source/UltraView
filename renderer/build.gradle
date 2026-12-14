@@ -1,0 +1,7 @@
+plugins { id 'com.android.library' }
+android {
+    namespace 'com.zz.ultraview.renderer'
+    compileSdk 35
+    defaultConfig { minSdk 28 }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

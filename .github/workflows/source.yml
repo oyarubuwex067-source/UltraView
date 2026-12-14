@@ -1,0 +1,34 @@
+name: Source checks
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          bash tests/renderer/run.sh
+          bash tests/deepzoom-cache/run.sh
+          out=$(mktemp -d)
+          javac -d "$out" app/src/main/java/com/zz/ultraview/{DziImageSource,ImageExporter}.java $(find tests/deepzoom-export -name '*.java')
+          java -Xmx96m -cp "$out" com.zz.ultraview.DziImageSourceTest
+      - name: Package tracked sources
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git archive --prefix=UltraView/ --format=zip -o "UltraView-$GITHUB_SHA.zip" HEAD
+          sha256sum UltraView-*.zip > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: source-${{ github.sha }}
+          path: |
+            UltraView-*.zip
+            SHA256SUMS

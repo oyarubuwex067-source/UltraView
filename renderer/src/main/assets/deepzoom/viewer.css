@@ -1,0 +1,95 @@
+html, body, #stage, #viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+html, body {
+  background: #101216;
+  color: #e7eaf0;
+  font: 14px system-ui, sans-serif;
+}
+#viewer, #crop-layer { touch-action: none; user-select: none; }
+#message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  color: #adb6c8;
+  pointer-events: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#message[hidden], #crop-layer[hidden] { display: none; }
+#crop-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: crosshair;
+}
+#crop-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid #96e7fb;
+  box-shadow: 0 0 0 200vmax rgba(3, 8, 16, .60), inset 0 0 0 1px #0e3444;
+  pointer-events: none;
+}
+#crop-size {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  border-radius: 4px;
+  background: rgba(8, 17, 26, .83);
+  color: #fafafa;
+  padding: 2px 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.handle {
+  position: absolute;
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: #96e7fb;
+  border: 2px solid #122e38;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.nw { left: -7px; top: -7px; }
+.ne { right: -7px; top: -7px; }
+.sw { left: -7px; bottom: -7px; }
+.se { right: -7px; bottom: -7px; }
+#controls {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 9px;
+  background: rgba(13, 18, 27, .92);
+}
+#controls[hidden] { display: none; }
+#controls button {
+  min-height: 38px;
+  min-width: 46px;
+  padding: 4px 8px;
+  border: 1px solid #526279;
+  border-radius: 6px;
+  color: #f1f4fa;
+  background: #253246;
+  font: 13px system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#controls button:focus-visible { outline: 2px solid #96e7fb; }
+
+/* Tiles are already sampled by the Canvas drawer at display density. The
+   CSS-sized canvas can differ from its rounded backing store by <1 pixel at
+   fractional DPR; avoid a second filtering pass across the entire viewport. */
+#viewer canvas { image-rendering: pixelated; }

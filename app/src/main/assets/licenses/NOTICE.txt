@@ -1,0 +1,2 @@
+This software is based in part on the work of the Independent JPEG Group.
+UltraView bundles libjpeg-turbo, libpng, and libtiff. See the license notices in this directory.
